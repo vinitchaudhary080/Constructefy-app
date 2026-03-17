@@ -1,0 +1,48 @@
+const palette = {
+  navy: '#12233D',
+  blue: '#1F6FEB',
+  blueSoft: '#DCE9FF',
+  slate: '#5B6B82',
+  ink: '#152033',
+  white: '#FFFFFF',
+  gray50: '#F4F7FB',
+  gray100: '#E8EEF5',
+  gray200: '#D4DDEA',
+  gray800: '#1C2430',
+  gray900: '#11161E',
+  green: '#0E9F6E',
+  red: '#D14343',
+  amber: '#D98E04',
+} as const;
+
+export const lightColors = {
+  primary: palette.blue,
+  primaryMuted: palette.blueSoft,
+  background: palette.gray50,
+  surface: palette.white,
+  surfaceMuted: '#EEF3F9',
+  text: palette.ink,
+  textMuted: palette.slate,
+  border: palette.gray200,
+  success: palette.green,
+  danger: palette.red,
+  warning: palette.amber,
+  white: palette.white,
+  shadow: '#0A192C14',
+};
+
+export const darkColors = {
+  primary: '#6AA4FF',
+  primaryMuted: '#1B3259',
+  background: palette.gray900,
+  surface: palette.gray800,
+  surfaceMuted: '#283241',
+  text: palette.white,
+  textMuted: '#A6B3C5',
+  border: '#313D50',
+  success: '#2CCB90',
+  danger: '#FF7A7A',
+  warning: '#F2B94B',
+  white: palette.white,
+  shadow: '#00000040',
+};
