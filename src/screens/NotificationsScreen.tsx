@@ -1,73 +1,88 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SectionList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BrandMark } from '@/components/home/BrandMark';
+import { NotificationCard } from '@/components/notifications/NotificationCard';
+import { NOTIFICATION_SECTIONS } from '@/constants/notifications';
 import { shellColors } from '@/constants/shell';
+import type { NotificationItem, NotificationSection } from '@/types/notification';
 
 export const NotificationsScreen = () => {
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
       <StatusBar style="light" />
 
-      <View style={styles.content}>
-        <View style={styles.badgeIcon}>
-          <Ionicons color={shellColors.text} name="notifications" size={28} />
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>2</Text>
+      <SectionList
+        contentContainerStyle={styles.content}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }: { item: NotificationItem }) => <NotificationCard item={item} />}
+        renderSectionHeader={({ section }: { section: NotificationSection }) => (
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>{section.title}</Text>
           </View>
-        </View>
-        <Text style={styles.title}>Notifications</Text>
-        <Text style={styles.description}>
-          Wire this tab to approval alerts, anomaly events, and supervisor escalations.
-        </Text>
-      </View>
+        )}
+        sections={NOTIFICATION_SECTIONS}
+        showsVerticalScrollIndicator={false}
+        stickySectionHeadersEnabled={false}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <View style={styles.brandRow}>
+              <BrandMark />
+              <Text style={styles.brandText}>constructefy</Text>
+              <Ionicons color={shellColors.text} name="chevron-down" size={16} />
+            </View>
+          </View>
+        }
+        SectionSeparatorComponent={() => <View style={styles.sectionSpacer} />}
+        ItemSeparatorComponent={() => <View style={styles.itemSpacer} />}
+      />
     </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
-  badge: {
+  brandRow: {
     alignItems: 'center',
-    backgroundColor: shellColors.badge,
-    borderRadius: 999,
-    height: 18,
-    justifyContent: 'center',
-    minWidth: 18,
-    paddingHorizontal: 4,
-    position: 'absolute',
-    right: -10,
-    top: -6,
+    flexDirection: 'row',
+    gap: 10,
   },
-  badgeIcon: {
-    position: 'relative',
-  },
-  badgeText: {
+  brandText: {
     color: shellColors.text,
-    fontSize: 10,
+    fontSize: 18,
     fontWeight: '700',
+    letterSpacing: -0.2,
   },
   content: {
-    alignItems: 'center',
-    flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 32,
+    paddingBottom: 110,
+    paddingHorizontal: 16,
   },
-  description: {
-    color: shellColors.textMuted,
-    fontSize: 15,
-    lineHeight: 24,
-    marginTop: 12,
-    textAlign: 'center',
+  header: {
+    backgroundColor: shellColors.header,
+    marginHorizontal: -16,
+    marginTop: -4,
+    paddingBottom: 18,
+    paddingHorizontal: 16,
+    paddingTop: 10,
+  },
+  itemSpacer: {
+    height: 12,
   },
   safeArea: {
     backgroundColor: shellColors.background,
     flex: 1,
   },
-  title: {
+  sectionHeader: {
+    marginBottom: 10,
+    marginTop: 6,
+  },
+  sectionSpacer: {
+    height: 20,
+  },
+  sectionTitle: {
     color: shellColors.text,
-    fontSize: 24,
+    fontSize: 16,
     fontWeight: '700',
-    marginTop: 16,
   },
 });

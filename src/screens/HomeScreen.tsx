@@ -18,7 +18,11 @@ export const HomeScreen = (_props: MainTabScreenProps<'HomeTab'>) => {
         contentContainerStyle={styles.content}
         data={ACTIVITY_FEED}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <ActivityCard item={item} />}
+        renderItem={({ item, index }) => (
+          <View style={index === 0 ? styles.firstCardWrap : null}>
+            <ActivityCard item={item} />
+          </View>
+        )}
         showsVerticalScrollIndicator={false}
         stickyHeaderIndices={[0]}
         ListHeaderComponent={
@@ -52,6 +56,9 @@ const styles = StyleSheet.create({
     backgroundColor: shellColors.background,
     paddingBottom: 108,
     paddingHorizontal: 16,
+  },
+  firstCardWrap: {
+    marginTop: 16,
   },
   header: {
     backgroundColor: shellColors.header,

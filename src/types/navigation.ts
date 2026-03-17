@@ -13,7 +13,14 @@ export type RootStackParamList = {
   Splash: undefined;
   Onboarding: undefined;
   Login: undefined;
+  Otp: {
+    countryCode: string;
+    phoneNumber: string;
+  };
   MainTabs: NavigatorScreenParams<MainTabParamList>;
+  ChatDetail: {
+    chatId: string;
+  };
 };
 
 export type RootStackScreenProps<Screen extends keyof RootStackParamList> = NativeStackScreenProps<

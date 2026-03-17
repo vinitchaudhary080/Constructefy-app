@@ -1,0 +1,60 @@
+import type { ChatItem } from '@/types/chat';
+
+export const CHAT_FILTERS = ['All', 'Unread', 'Crew', 'Groups', 'Favourites'] as const;
+
+export const CHAT_THREADS: ChatItem[] = [
+  {
+    id: 'chat-1',
+    avatarUri: 'https://i.pravatar.cc/150?img=32',
+    isRead: true,
+    name: 'Tisha',
+    preview: 'photo',
+    role: 'Site Supervisor · Horizon Towers',
+    statusLabel: 'double-check',
+    statusType: 'media',
+    time: '10:26 AM',
+  },
+  {
+    id: 'chat-2',
+    avatarUri: 'https://i.pravatar.cc/150?img=12',
+    isPinned: true,
+    name: 'Football League! ⚽⚽📺',
+    preview: '~ Gerard Capote pinned a message',
+    role: 'Community Group',
+    statusLabel: '',
+    statusType: 'message',
+    time: '10:17 AM',
+    unreadCount: 52,
+  },
+  {
+    id: 'chat-3',
+    avatarUri: 'https://i.pravatar.cc/150?img=18',
+    isPinned: true,
+    name: 'Futura USA - Corallodue',
+    preview: 'Victor ok, gracias vero, agregalo en el drive',
+    role: 'Project Team',
+    statusLabel: '',
+    statusType: 'message',
+    time: '10:16 AM',
+  },
+  {
+    id: 'chat-4',
+    avatarUri: 'https://i.pravatar.cc/150?img=15',
+    name: 'Jose Luis Aguilar',
+    preview: 'Voice call',
+    role: 'Electrical Lead',
+    statusLabel: '',
+    statusType: 'voice',
+    time: '10:09 AM',
+  },
+  {
+    id: 'chat-5',
+    avatarUri: 'https://i.pravatar.cc/150?img=47',
+    name: 'Mami',
+    preview: 'Video call',
+    role: 'Family',
+    statusLabel: '',
+    statusType: 'video',
+    time: '10:04 AM',
+  },
+];

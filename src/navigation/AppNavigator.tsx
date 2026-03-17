@@ -4,8 +4,10 @@ import * as SplashScreen from 'expo-splash-screen';
 
 import { useAppTheme } from '@/hooks/useAppTheme';
 import { MainTabNavigator } from '@/navigation/MainTabNavigator';
+import { ChatDetailScreen } from '@/screens/ChatDetailScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/OnboardingScreen';
+import { OtpScreen } from '@/screens/OtpScreen';
 import { SplashRoute } from '@/screens/SplashScreen';
 import type { RootStackParamList } from '@/types/navigation';
 
@@ -46,7 +48,9 @@ export const AppNavigator = () => {
         <Stack.Screen name="Splash" component={SplashRoute} />
         <Stack.Screen name="Onboarding" component={OnboardingScreen} />
         <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="Otp" component={OtpScreen} />
         <Stack.Screen name="MainTabs" component={MainTabNavigator} />
+        <Stack.Screen name="ChatDetail" component={ChatDetailScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

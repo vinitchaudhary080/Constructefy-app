@@ -1,120 +1,126 @@
-import { useEffect } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Screen } from '@/components/common/Screen';
+import { BrandMark } from '@/components/home/BrandMark';
+import { shellColors } from '@/constants/shell';
 import { useAppHydration } from '@/hooks/useAppHydration';
-import { useAppTheme } from '@/hooks/useAppTheme';
-import { useAppStore } from '@/store/auth.store';
 import type { RootStackScreenProps } from '@/types/navigation';
 
 export const SplashRoute = ({ navigation }: RootStackScreenProps<'Splash'>) => {
-  const { theme } = useAppTheme();
   const hasHydrated = useAppHydration();
-  const accessToken = useAppStore((state) => state.accessToken);
-  const hasCompletedOnboarding = useAppStore((state) => state.hasCompletedOnboarding);
 
-  useEffect(() => {
+  const handleContinue = () => {
     if (!hasHydrated) {
       return;
     }
 
-    const timer = setTimeout(() => {
-      if (!hasCompletedOnboarding) {
-        navigation.replace('Onboarding');
-        return;
-      }
+    navigation.replace('Login');
+  };
 
-      if (!accessToken) {
-        navigation.replace('Login');
-        return;
-      }
-
-      navigation.replace('MainTabs', { screen: 'HomeTab' });
-    }, 800);
-
-    return () => clearTimeout(timer);
-  }, [accessToken, hasCompletedOnboarding, hasHydrated, navigation]);
+  const buttonLabel = hasHydrated ? 'Continue' : 'Loading...';
 
   return (
-    <Screen>
-      <View style={styles.container}>
-        <View
-          style={[
-            styles.brandCard,
-            {
-              backgroundColor: theme.colors.surface,
-              borderColor: theme.colors.border,
-              borderRadius: theme.radius.xl,
-              shadowColor: theme.colors.shadow,
-            },
-          ]}
-        >
-          <Text
-            style={[
-              styles.brandEyebrow,
-              {
-                color: theme.colors.primary,
-                fontSize: theme.typography.fontSize.sm,
-                fontWeight: theme.typography.fontWeight.semiBold,
-              },
-            ]}
-          >
-            FIELD OPS
-          </Text>
-          <Text
-            style={[
-              styles.title,
-              {
-                color: theme.colors.text,
-                fontSize: theme.typography.fontSize.xxl,
-                fontWeight: theme.typography.fontWeight.bold,
-              },
-            ]}
-          >
-            Constructefy
-          </Text>
-          <Text
-            style={[
-              styles.subtitle,
-              {
-                color: theme.colors.textMuted,
-                fontSize: theme.typography.fontSize.md,
-              },
-            ]}
-          >
-            Project-ready Expo starter for scalable mobile products.
-          </Text>
-          <ActivityIndicator color={theme.colors.primary} size="large" />
-        </View>
+    <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={styles.safeArea}>
+      <StatusBar style="light" />
+
+      <View style={styles.header}>
+        <BrandMark />
+        <Text style={styles.brand}>constructefy</Text>
       </View>
-    </Screen>
+
+      <View style={styles.heroFrame}>
+        <Image
+          resizeMode="contain"
+          source={require('../../assets/splashimage.png')}
+          style={styles.heroImage}
+        />
+      </View>
+
+      <View style={styles.copyBlock}>
+        <Text style={styles.title}>Welcome to Constructefy</Text>
+        <Text style={styles.subtitle}>
+          One stop solution to get all the details effortlessly on-site.
+        </Text>
+      </View>
+
+      <Pressable
+        disabled={!hasHydrated}
+        onPress={handleContinue}
+        style={({ pressed }) => [
+          styles.ctaButton,
+          {
+            opacity: pressed || !hasHydrated ? 0.88 : 1,
+          },
+        ]}
+      >
+        <Text style={styles.ctaText}>{buttonLabel}</Text>
+      </Pressable>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
-  brandCard: {
-    borderWidth: 1,
-    gap: 14,
-    padding: 28,
-    shadowOffset: {
-      height: 18,
-      width: 0,
-    },
-    shadowOpacity: 1,
-    shadowRadius: 28,
+  brand: {
+    color: shellColors.text,
+    fontSize: 18,
+    fontWeight: '700',
+    letterSpacing: -0.2,
   },
-  brandEyebrow: {
-    letterSpacing: 2,
+  copyBlock: {
+    marginTop: 34,
+    paddingHorizontal: 16,
   },
-  container: {
-    flex: 1,
+  ctaButton: {
+    alignItems: 'center',
+    backgroundColor: shellColors.accent,
+    borderRadius: 999,
     justifyContent: 'center',
+    marginHorizontal: 16,
+    marginTop: 26,
+    minHeight: 56,
+  },
+  ctaText: {
+    color: shellColors.text,
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  header: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+  },
+  heroFrame: {
+    alignItems: 'center',
+    backgroundColor: '#131418',
+    height: 420,
+    justifyContent: 'center',
+    marginTop: 12,
+    overflow: 'hidden',
+    width: '100%',
+  },
+  heroImage: {
+    height: 390,
+    width: '100%',
+  },
+  safeArea: {
+    backgroundColor: '#111216',
+    flex: 1,
+    paddingBottom: 22,
   },
   subtitle: {
-    lineHeight: 24,
-    marginBottom: 8,
+    color: shellColors.textMuted,
+    fontSize: 16,
+    lineHeight: 28,
+    marginTop: 10,
+    maxWidth: 310,
   },
   title: {
-    letterSpacing: -0.5,
+    color: shellColors.text,
+    fontSize: 24,
+    fontWeight: '700',
+    letterSpacing: -0.6,
   },
 });

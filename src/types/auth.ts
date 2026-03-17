@@ -2,6 +2,7 @@ export type AuthUser = {
   id: string;
   name: string;
   email: string;
+  phoneNumber?: string;
 };
 
 export type AuthSession = {
@@ -10,6 +11,10 @@ export type AuthSession = {
 };
 
 export type LoginFormValues = {
-  email: string;
-  password: string;
+  countryCode: string;
+  phoneNumber: string;
+};
+
+export type OtpVerificationValues = LoginFormValues & {
+  code: string;
 };
